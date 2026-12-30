@@ -1,19 +1,20 @@
 class Solution {
 public:
     int lengthOfLongestSubstring(string s) {
-        int r = 0;
-        int l = 0;
-        int maxlen = 0;
-        unordered_map<char, int> mp;
-        while (r < s.length()) {
-            if (mp.contains(s[r]) and mp[s[r]] >= l) {
-                l = mp[s[r]] + 1;
-            }
-            maxlen = max(maxlen, r - l + 1);
-            mp[s[r]]=r;
+        int left = 0 ;
+        int right  = 0 ;
+        unordered_map<char,int> mp;
+        int len = 0 ;
 
-            r++;
+        while(right <s.length()){
+            if (mp.contains(s[right]) && mp[s[right]] >= left){
+                left = mp[s[right]] + 1 ;
+            }
+            len = max(len , right - left +1);
+            mp[s[right]] = right ;
+            right++;
+
         }
-        return maxlen;
+        return len ;
     }
 };
