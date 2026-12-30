@@ -2,29 +2,31 @@ class Solution {
 public:
     bool isPalindrome(string s) {
 
-      transform(s.begin(), s.end() ,s.begin(), ::tolower);
-        s.erase(remove(s.begin(), s.end(), ' '), s.end());
+        transform(s.begin(), s.end(), s.begin(), ::tolower);
 
         int i = 0;
         int j = s.length() - 1;
 
         while (i < j) {
+
             if (!isalnum(s[i])) {
                 i++;
+                continue;
             }
-            else if (!isalnum(s[j])) {
+
+            if (!isalnum(s[j])) {
                 j--;
+                continue;
             }
-            else{
-                if(s[i] == s[j]){
-                    i++;
-                    j--;
-                }
-                else{
-                    return false;
-                }
+
+            if (s[i] != s[j]) {
+                return false;
             }
+
+            i++;
+            j--;
         }
+
         return true;
     }
 };
